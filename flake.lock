@@ -1,5 +1,20 @@
 {
   "nodes": {
+    "den": {
+      "locked": {
+        "lastModified": 1797558405,
+        "narHash": "sha256-VnTTul6+QT7PHEV2teW06uGYnukw5MksM2335BqWfIo=",
+        "owner": "denful",
+        "repo": "den",
+        "rev": "8b91bf13e5214f67defd28b6449f05fb08732ebc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "denful",
+        "repo": "den",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -51,6 +66,21 @@
       "original": {
         "owner": "nix-community",
         "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "import-tree": {
+      "locked": {
+        "lastModified": 1788467110,
+        "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
+        "owner": "vic",
+        "repo": "import-tree",
+        "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vic",
+        "repo": "import-tree",
         "type": "github"
       }
     },
@@ -184,7 +214,9 @@
     },
     "root": {
       "inputs": {
+        "den": "den",
         "home-manager": "home-manager",
+        "import-tree": "import-tree",
         "niri-scratchpad": "niri-scratchpad",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs_2",
