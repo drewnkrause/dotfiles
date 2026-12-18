@@ -1,63 +1,62 @@
-{ pkgs, config, inputs, ... }:
+# Host aspect for wsl — the dev box.
+# The NixOS-WSL module itself is wired up by den.hosts...wsl.wsl.enable in
+# modules/den.nix (den's wsl battery imports the nixos-wsl input's module).
+{ den, ... }:
 
 {
-  imports = [
-    ../../modules/system/home-manager.nix
+  den.aspects.wsl = {
+    includes = [
+      # Base system
+      den.aspects.base
+      den.aspects.podman
+    ];
 
-    # The nixos-wsl module will need to be added to your flake inputs
-    inputs.nixos-wsl.nixosModules.default
+    nixos = { pkgs, ... }: {
+      # WSL-specific configurations
+      wsl = {
+        defaultUser = "drew";
+        ssh-agent.enable = true;
+      };
 
-    # Shared base configuration
-    ../../modules/system/common.nix
-    ../../modules/containers/setup.nix
-  ];
+      networking.hostName = "wsl";
 
-  home-manager.users.drew = import ../../users/drew/cli.nix;
+      # User configuration matching your other hosts (extended from base)
+      users.users.drew = {
+        extraGroups = [ "wheel" "docker" ];
+      };
 
+      # Development-focused CLI tools from your scoop list
+      environment.systemPackages = with pkgs; [
+        # Development & Version Control
+        git
+        nodejs_22
+        corepack
+        jdk17
+        jdt-language-server # Matches jdtls
+        ripgrep
+        fzf
+        wget
+        openssl
+        go
+        gopls
+        uv
 
-  # WSL-specific configurations
+        # Text Processing & Utilities
+        helix
+        neovim
+        pandoc
+        typst
+        ffmpeg
 
-  wsl.enable = true;
-  wsl.defaultUser = "drew";
-  wsl.ssh-agent.enable = true;
+        # Prompt & Shell
+        starship
+        zoxide
+      ];
 
-  networking.hostName = "wsl";
+      # Re-using your existing shell and secret configurations
+      programs.nix-ld.enable = true;
 
-  # User configuration matching your other hosts (extended from common)
-  users.users.drew = {
-    extraGroups = [ "wheel" "docker" ];
+      system.stateVersion = "25.11";
+    };
   };
-
-  # Development-focused CLI tools from your scoop list
-  environment.systemPackages = with pkgs; [
-    # Development & Version Control
-    git
-    nodejs_22 
-    corepack
-    jdk17 
-    jdt-language-server # Matches jdtls
-    ripgrep
-    fzf
-    wget
-    openssl
-    go
-    gopls
-    uv
-    
-    # Text Processing & Utilities
-    helix
-    neovim
-    pandoc
-    typst
-    ffmpeg
-    
-    # Prompt & Shell
-    starship
-    zoxide
-  ];
-
-  # Re-using your existing shell and secret configurations
-  programs.nix-ld.enable = true;
-  
-  system.stateVersion = "25.11";
 }

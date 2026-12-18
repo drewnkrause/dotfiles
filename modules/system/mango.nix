@@ -1,5 +1,0 @@
-{ ... }:
-
-{
-  programs.mangowc.enable = true;
-}

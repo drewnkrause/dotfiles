@@ -1,7 +1,0 @@
-{ ... }:
-
-{
-  programs.mango = {
-    enable = true;
-  };  
-}
