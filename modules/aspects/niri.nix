@@ -15,6 +15,7 @@
     };
 
     # Drew's niri settings live in their own file (kept whole for readability).
-    homeManager.imports = [ ./niri-config.nix ];
+    # The _ prefix keeps import-tree from loading it at the flake root.
+    homeManager.imports = [ ./_niri-config.nix ];
   };
 }
