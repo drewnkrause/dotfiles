@@ -5,13 +5,9 @@
 {
   den.aspects.noctalia = {
     nixos = { pkgs, ... }: {
-      imports = [ inputs.noctalia-greeter.nixosModules.default ];
-
       services.displayManager.noctalia-greeter = {
         enable = true;
 
-        # Optional configuration
-        greeter-args = "";
         # Full declarative greeter.toml (overwritten on each activation).
         settings = {
           cursor = {
@@ -32,8 +28,6 @@
     };
 
     homeManager = {
-      imports = [ inputs.noctalia.homeModules.default ];
-
       programs.noctalia = {
         enable = true;
         settings = ./noctalia.toml;
