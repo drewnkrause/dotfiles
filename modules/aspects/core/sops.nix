@@ -7,7 +7,7 @@
       imports = [ inputs.sops-nix.nixosModules.sops ];
 
       sops = {
-        defaultSopsFile = ../../secrets.yaml;
+        defaultSopsFile = ../../../secrets.yaml;
         age.keyFile = "/home/drew/.config/sops/age/keys.txt";
 
         # Define the base secrets used by the hosts

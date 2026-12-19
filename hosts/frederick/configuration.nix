@@ -1,7 +1,7 @@
 # Host aspect for frederick — the desktop host.
 #
 # Desktop features (niri, noctalia, foot, zen-browser, theming) are placed
-# on the user instead: see modules/aspects/drew-frederick.nix. Including
+# on the user instead: see modules/users/drew-frederick.nix. Including
 # den.batteries.user-aspects here lets the host accept the nixos parts of
 # those user-placed aspects.
 { den, ... }:

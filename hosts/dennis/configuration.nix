@@ -28,7 +28,7 @@
       den.aspects.mcxbox-broadcast
       den.aspects.asknavidrome
       den.aspects.music-assistant
-      # den.aspects.factorio  # kept in modules/aspects/, enable when needed
+      # den.aspects.factorio  # kept in modules/aspects/services/, enable when needed
     ];
 
     nixos = { config, pkgs, ... }: {
