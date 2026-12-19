@@ -1,9 +1,12 @@
 # Factorio server container — kept for future use, not included by any host.
-# Requires the podman aspect.
-{ ... }:
+{ den, ... }:
 
 {
   den.aspects.factorio = {
+    includes = [
+      den.aspects.podman
+    ];
+
     nixos = { ... }: {
       virtualisation.oci-containers.containers."factorio" = {
         image = "docker.io/factoriotools/factorio:stable";

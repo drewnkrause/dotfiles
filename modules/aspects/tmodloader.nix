@@ -1,9 +1,12 @@
 # Terraria: TModLoader container (Calamity modpack).
-# Requires the podman aspect.
-{ ... }:
+{ den, ... }:
 
 {
   den.aspects.tmodloader = {
+    includes = [
+      den.aspects.podman
+    ];
+
     nixos = { ... }: {
       virtualisation.oci-containers.containers."tml" = {
         image = "docker.io/jacobsmile/tmodloader1.4:latest";

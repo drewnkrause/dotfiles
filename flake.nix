@@ -74,10 +74,6 @@
       }).config;
     in
     {
-      nixosConfigurations = {
-        dennis = cfg.flake.nixosConfigurations.dennis;
-        frederick = cfg.flake.nixosConfigurations.frederick;
-        wsl = cfg.flake.nixosConfigurations.wsl;
-      };
+      nixosConfigurations = cfg.flake.nixosConfigurations;
     };
 }

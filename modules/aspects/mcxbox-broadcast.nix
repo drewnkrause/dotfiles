@@ -1,9 +1,12 @@
 # MCXboxBroadcast standalone container.
-# Requires the podman aspect.
-{ ... }:
+{ den, ... }:
 
 {
   den.aspects.mcxbox-broadcast = {
+    includes = [
+      den.aspects.podman
+    ];
+
     nixos = { ... }: {
       virtualisation.oci-containers.containers."mcxb-mcxboxbroadcast" = {
         image = "ghcr.io/mcxboxbroadcast/standalone:master";

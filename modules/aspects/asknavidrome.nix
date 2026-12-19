@@ -1,9 +1,13 @@
 # AskNavidrome voice assistant for Navidrome.
-# Requires the sops aspect (asknavidrome_env secret) and the podman aspect.
-{ ... }:
+{ den, ... }:
 
 {
   den.aspects.asknavidrome = {
+    includes = [
+      den.aspects.sops
+      den.aspects.podman
+    ];
+
     nixos = { config, ... }: {
       sops.secrets.asknavidrome_env = { };
 

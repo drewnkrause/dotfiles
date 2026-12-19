@@ -1,9 +1,12 @@
 # Minecraft Bedrock server (mc-server-bds container).
-# Requires the podman aspect.
-{ ... }:
+{ den, ... }:
 
 {
   den.aspects.minecraft-bedrock = {
+    includes = [
+      den.aspects.podman
+    ];
+
     nixos = { ... }: {
       virtualisation.oci-containers.containers."mc-server-bds" = {
         image = "docker.io/itzg/minecraft-bedrock-server:latest";

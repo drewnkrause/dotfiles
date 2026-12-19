@@ -1,8 +1,12 @@
 # Navidrome music server with the nd-lyrics plugin baked in.
-{ ... }:
+{ den, ... }:
 
 {
   den.aspects.navidrome = {
+    includes = [
+      den.aspects.sops
+    ];
+
     nixos = { config, pkgs, ... }:
       let
         # 1. Fetch and drop the asset precisely into share/plugins/ as the module expects

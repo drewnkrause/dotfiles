@@ -1,9 +1,12 @@
 # Music Assistant server.
-# Requires the podman aspect.
-{ ... }:
+{ den, ... }:
 
 {
   den.aspects.music-assistant = {
+    includes = [
+      den.aspects.podman
+    ];
+
     nixos = { ... }: {
       virtualisation.oci-containers.containers."music-assistant" = {
         image = "ghcr.io/music-assistant/server:latest";

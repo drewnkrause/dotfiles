@@ -1,5 +1,5 @@
 # Base system configuration shared by every host.
-{ inputs, ... }:
+{ ... }:
 
 {
   den.aspects.base = {
@@ -28,7 +28,6 @@
       home-manager = {
         useGlobalPkgs = true;
         useUserPackages = true;
-        extraSpecialArgs = { inherit inputs; };
       };
 
       # Base user definition for Drew (merged with host-specific config)

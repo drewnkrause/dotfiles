@@ -49,7 +49,7 @@
 
         shellAliases = {
           nrs = "sudo nixos-rebuild switch --flake ~/dotfiles";
-          nrt = "sudo nixos-rebuild test --flake ~/dotfiles#laptop"; # Test without committing to boot menu
+          nrt = "sudo nixos-rebuild test --flake ~/dotfiles"; # Test without committing to boot menu
           dots = "$EDITOR ~/dotfiles";
         };
       };

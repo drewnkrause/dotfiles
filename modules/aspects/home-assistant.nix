@@ -1,9 +1,13 @@
 # Home Assistant stack: HA, Mosquitto MQTT broker, Govee-to-MQTT bridge.
-# Requires the sops aspect (govee_env secret) and the podman aspect.
-{ ... }:
+{ den, ... }:
 
 {
   den.aspects.home-assistant = {
+    includes = [
+      den.aspects.sops
+      den.aspects.podman
+    ];
+
     nixos = { config, ... }: {
       sops.secrets.govee_env = { };
 

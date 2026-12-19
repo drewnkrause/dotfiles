@@ -28,13 +28,11 @@
       # Development-focused CLI tools from your scoop list
       environment.systemPackages = with pkgs; [
         # Development & Version Control
-        git
         nodejs_22
         corepack
         jdk17
         jdt-language-server # Matches jdtls
         ripgrep
-        fzf
         wget
         openssl
         go
@@ -42,15 +40,9 @@
         uv
 
         # Text Processing & Utilities
-        helix
-        neovim
         pandoc
         typst
         ffmpeg
-
-        # Prompt & Shell
-        starship
-        zoxide
       ];
 
       # Re-using your existing shell and secret configurations
