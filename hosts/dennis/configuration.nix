@@ -23,9 +23,9 @@
       # Containers
       den.aspects.podman
       den.aspects.home-assistant
-      den.aspects.minecraft-bedrock
+      # den.aspects.minecraft-bedrock
       den.aspects.tmodloader
-      den.aspects.mcxbox-broadcast
+      # den.aspects.mcxbox-broadcast
       den.aspects.asknavidrome
       den.aspects.music-assistant
       # den.aspects.factorio  # kept in modules/aspects/services/, enable when needed

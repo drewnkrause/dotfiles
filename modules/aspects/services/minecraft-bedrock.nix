@@ -29,6 +29,10 @@
           "io.containers.autoupdate" = "registry";
         };
       };
+      networking.firewall = {
+        allowedTCPPorts = [ 19132 19133 ];
+        allowedUDPPorts = [ 19132 19133 ];
+      };
     };
   };
 }

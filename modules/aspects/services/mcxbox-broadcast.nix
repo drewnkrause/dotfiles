@@ -11,7 +11,7 @@
       virtualisation.oci-containers.containers."mcxb-mcxboxbroadcast" = {
         image = "ghcr.io/mcxboxbroadcast/standalone:master";
         volumes = [
-          "/var/lib/MCXboxBroadcast:/opt/app/config:rw"
+          "/var/lib/MCXboxBroadcast:/opt/app/config:rw,U"
         ];
         log-driver = "journald";
         extraOptions = [
