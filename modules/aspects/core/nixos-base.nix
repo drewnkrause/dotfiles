@@ -4,7 +4,7 @@
 
 {
   den.aspects.nixos-base = {
-    nixos = { ... }: {
+    nixos = { pkgs, ... }: {
       # Bootloader
       boot.loader.systemd-boot.enable = true;
       boot.loader.efi.canTouchEfiVariables = true;
@@ -34,6 +34,13 @@
 
       # Passwordless sudo for wheel group
       security.sudo.wheelNeedsPassword = false;
+
+      # pcscd for use with age
+      services.pcscd.enable = true;
+
+      environment.systemPackages = [
+        pkgs.age-plugin-yubikey
+      ];
     };
   };
 }
