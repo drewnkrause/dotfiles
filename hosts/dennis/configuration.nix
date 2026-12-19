@@ -58,8 +58,6 @@
 
       # Host-specific system packages
       environment.systemPackages = with pkgs; [
-        sops
-        age
         (pkgs.python313.withPackages (ps: with ps; [
           requests
         ]))

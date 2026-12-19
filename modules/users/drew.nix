@@ -9,6 +9,7 @@
       den.aspects.git
       den.aspects.editor
       den.aspects.starship
+      den.aspects.sops
     ];
 
     homeManager = { config, pkgs, ... }: {
@@ -20,6 +21,7 @@
       home.packages = with pkgs; [
         fastfetch
         nixfmt
+        antigravity-cli
       ];
 
       home.sessionVariables = {
